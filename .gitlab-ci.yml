@@ -1,0 +1,18 @@
+# Publishes public/ to GitLab Pages on every push to the default branch.
+# The page is one self-contained HTML file, so the job only has to hand public/ over as an artifact.
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  # If this project has no shared runner, uncomment and set the tag of a runner enabled for it
+  # (Settings > CI/CD > Runners). Any shell or Docker runner works; nothing is built.
+  # tags: ["your-runner-tag"]
+  script:
+    - test -s public/index.html
+    - echo "Publishing $(du -h public/index.html | cut -f1) review page"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
