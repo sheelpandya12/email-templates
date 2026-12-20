@@ -2,7 +2,7 @@
 
 A single page that shows today's EMS emails and Slack messages next to the proposed versions, so management can review them and send feedback.
 
-The page is built in the attendance repo (`docs/email-platform/templates-src/`) and published here with GitLab Pages.
+The page is built in the attendance repo (`docs/email-platform/templates-src/`) and published with GitHub Pages by `.github/workflows/pages.yml` (`.gitlab-ci.yml` is kept for GitLab Pages, which argusgit does not serve yet).
 
 ## Update the page
 
@@ -10,18 +10,14 @@ The page is built in the attendance repo (`docs/email-platform/templates-src/`) 
 ./update.sh                     # rebuilds and copies to public/index.html
 git add public/index.html
 git commit -m "Update review page"
-git push                        # the pages job publishes it
+git push                        # the workflow publishes it
 ```
 
 `update.sh` expects the attendance repo next to this folder. Set `ATTENDANCE_DIR` if it is somewhere else.
 
 ## Who can see it
 
-Settings > General > Visibility > Pages:
-- **Only project members**: reviewers need a GitLab account and must be added to this project (Reporter role is enough).
-- **Everyone with access**: anyone who can see the project.
-
-The page has no real names or phone numbers, but it shows internal email designs, so do not make it public.
+GitHub Pages on a personal account needs a public repository, so the page and this repo are visible to anyone with the link. The page has no real names, emails or phone numbers (sample data only) and tells search engines not to index it.
 
 ## Feedback
 
